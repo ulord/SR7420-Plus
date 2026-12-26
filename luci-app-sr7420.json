@@ -1,0 +1,15 @@
+{
+  "admin/status/sr7420": {
+    "title": "SR7420 体检",
+    "order": 87,
+    "action": {
+      "type": "view",
+      "path": "status/sr7420"
+    },
+    "depends": {
+      "acl": [
+        "luci-base"
+      ]
+    }
+  }
+}

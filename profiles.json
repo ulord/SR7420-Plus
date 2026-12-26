@@ -1,0 +1,76 @@
+{
+  "sr7420": {
+    "wan": "lan4",
+    "radios": {
+      "radio0": {
+        "up": true,
+        "config": {
+          "path": "soc/15202000.pcie/pci0001:00/0001:00:00.0/0001:01:00.0",
+          "band": "2g",
+          "htmode": "HE20"
+        },
+        "interfaces": [
+          {
+            "config": {
+              "mode": "ap",
+              "encryption": "none"
+            }
+          }
+        ]
+      },
+      "radio1": {
+        "up": true,
+        "config": {
+          "path": "soc/15200000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0",
+          "band": "5g",
+          "htmode": "HE80"
+        },
+        "interfaces": [
+          {
+            "config": {
+              "mode": "ap",
+              "encryption": "none"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "sr7410": {
+    "wan": "eth0",
+    "radios": {
+      "radio0": {
+        "up": true,
+        "config": {
+          "path": "soc/15200000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0",
+          "band": "5g",
+          "htmode": "EHT160"
+        },
+        "interfaces": [
+          {
+            "config": {
+              "mode": "ap",
+              "encryption": "sae-mixed"
+            }
+          }
+        ]
+      },
+      "radio1": {
+        "up": true,
+        "config": {
+          "path": "soc/15202000.pcie/pci0001:00/0001:00:00.0/0001:01:00.0",
+          "band": "2g",
+          "htmode": "EHT20"
+        },
+        "interfaces": [
+          {
+            "config": {
+              "mode": "ap",
+              "encryption": "psk2"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
