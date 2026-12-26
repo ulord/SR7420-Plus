@@ -1,0 +1,31 @@
+name: SR7420 Linux checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['*.py', '*.js', '*.cjs', '*.json', '.github/workflows/check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Unit tests and LuCI fixtures
+        run: |
+          python3 -B -m unittest discover -v
+          node --test test_view.cjs
+      - name: Check pinned public release against both verifiers
+        run: |
+          set -eu
+          d=$(mktemp -d)
+          url=https://github.com/liuchuhan1/sr7420-immortalwrt/releases/download/usb44-plan3-full-20261218
+          for part in offline launcher; do
+            file=sr7420-usb44-$part.tar.gz
+            curl -fsSL --proto '=https' --retry 2 --max-time 90 --max-filesize 30000000 "$url/$file" -o "$d/$file"
+          done
+          SR7420_INPUT="$d" python3 -B -m unittest -v test_prepare.Prepare.test_real
+          python3 -B verify_linux.py "$d"
